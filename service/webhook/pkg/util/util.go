@@ -49,32 +49,32 @@ func CreatePodPatch(pod *corev1.Pod, injectInitContainer bool, agentHttpsApiPort
 		}
 	}
 
-	volumeName := "spire-agent-socket"
-	foundVolume := false
+	//volumeName := "spire-agent-socket"
+	//foundVolume := false
 
-	for _, vol := range pod.Spec.Volumes {
-		if vol.HostPath != nil && vol.HostPath.Path == spireAgentHostDir {
-			volumeName = vol.Name
-			foundVolume = true
+	//for _, vol := range pod.Spec.Volumes {
+	//	if vol.HostPath != nil && vol.HostPath.Path == spireAgentHostDir {
+	//		volumeName = vol.Name
+	//		foundVolume = true
 
-			break
-		}
-	}
+	//		break
+	//	}
+	//}
 
-	if !foundVolume {
-		patch = append(patch, jsonpatch.JsonPatchOperation{
-			Operation: "add",
-			Path:      "/spec/volumes/-",
-			Value: corev1.Volume{
-				Name: volumeName,
-				VolumeSource: corev1.VolumeSource{
-					HostPath: &corev1.HostPathVolumeSource{
-						Path: spireAgentHostDir,
-					},
-				},
-			},
-		})
-	}
+	//if !foundVolume {
+	//	patch = append(patch, jsonpatch.JsonPatchOperation{
+	//		Operation: "add",
+	//		Path:      "/spec/volumes/-",
+	//		Value: corev1.Volume{
+	//			Name: volumeName,
+	//			VolumeSource: corev1.VolumeSource{
+	//				HostPath: &corev1.HostPathVolumeSource{
+	//					Path: spireAgentHostDir,
+	//				},
+	//			},
+	//		},
+	//	})
+	//}
 
 	if injectInitContainer {
 		initContainer := corev1.Container{
@@ -150,13 +150,13 @@ func CreatePodPatch(pod *corev1.Pod, injectInitContainer bool, agentHttpsApiPort
 			},
 		},
 		Ports: []corev1.ContainerPort{{ContainerPort: 9070}},
-		VolumeMounts: []corev1.VolumeMount{
-			{
-				Name:      volumeName,
-				MountPath: "/run/spire/sockets",
-				ReadOnly:  true,
-			},
-		},
+		//VolumeMounts: []corev1.VolumeMount{
+		//	{
+		//		Name:      volumeName,
+		//		MountPath: "/run/spire/sockets",
+		//		ReadOnly:  true,
+		//	},
+		//},
 	}
 
 	sidecarJson, err := json.Marshal(sidecar)
