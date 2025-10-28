@@ -130,7 +130,7 @@ func CreatePodPatch(pod *corev1.Pod, injectInitContainer bool, agentHttpsApiPort
 			},
 			{
 				Name:  "SPIFFE_ENDPOINT_SOCKET",
-				Value: "unix:///run/spire/sockets/agent.sock",
+				Value: "unix:///run/spire/sockets/spire-agent.sock",
 			},
 			{
 				Name:  "AGENT_API_PORT",
