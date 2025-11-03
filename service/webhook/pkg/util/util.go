@@ -109,8 +109,9 @@ func CreatePodPatch(pod *corev1.Pod, injectInitContainer bool, agentHttpsApiPort
 	}
 
 	sidecar := corev1.Container{
-		Name:  "tokenetes-agent",
-		Image: "ghcr.io/tokenetes/tokenetes-agent:latest",
+		Name:            "tokenetes-agent",
+		Image:           "cofide/tokenetes/tokenetes-agent:latest",
+		ImagePullPolicy: "IfNotPresent",
 		Env: []corev1.EnvVar{
 			{
 				Name:  "SERVICE_PORT",
